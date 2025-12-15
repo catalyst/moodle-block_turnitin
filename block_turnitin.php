@@ -18,7 +18,7 @@ class block_turnitin extends block_base {
 		$output = '';
 
 		// Show link to Helpdesk wizard if enabled and the logged in user is an instrutor.
-		if (!empty($USER->id) && $config->helpdeskwizard && has_capability('moodle/course:manageactivities', context_system::instance())) {
+		if (!empty($USER->id) && isset($config->helpdeskwizard) && $config->helpdeskwizard && has_capability('moodle/course:manageactivities', context_system::instance())) {
 			$output = $OUTPUT->box(
 								html_writer::tag('p',
 									html_writer::link($CFG->wwwroot.'/mod/turnitintooltwo/extras.php?cmd=supportwizard',
